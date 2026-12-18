@@ -37,7 +37,8 @@ a.btn:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 .group{background:var(--rosso)}
 .tg{background:#229ED9}
 .note{margin-top:18px;text-align:center;font-size:14px;line-height:1.5;color:#5A5048}
-.note b{color:var(--verde)}
+button.btn{display:flex;align-items:center;gap:14px;padding:0 18px;height:64px;border-radius:16px;border:0;width:100%;font:inherit;font-weight:600;font-size:16px;color:#fff;text-align:left;cursor:pointer}.pay{background:var(--oro);color:#2A2112}.pay .ic{background:rgba(0,0,0,.08)}.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}.sheet[hidden]{display:none}.panel{background:#fff;width:100%;max-width:420px;border-radius:22px 22px 0 0;padding:26px 22px 30px;text-align:center}.pt{font-family:Lora,serif;font-size:20px;color:var(--verde)}.cn{margin-top:14px;font-size:24px;font-weight:600;letter-spacing:1.5px}.nm{margin-top:6px;color:#5A5048}.cp{margin-top:18px;width:100%;height:54px;border:0;border-radius:14px;background:var(--verde);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}.hint{margin-top:12px;font-size:13px;color:#5A5048}.x{margin-top:10px;background:none;border:0;color:#5A5048;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+  .note b{color:var(--verde)}
 footer{text-align:center;font-family:Lora,serif;font-style:italic;color:var(--verde);padding:8px 0 28px;font-size:15px}
 </style>
 </head>
@@ -61,6 +62,9 @@ footer{text-align:center;font-family:Lora,serif;font-style:italic;color:var(--ve
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15z"/><path d="m9 13 8-6"/></svg></span>
 <span>Група в Telegram<small>Асортимент і новинки</small></span>
 </a>
+  <button class="btn pay" type="button" id="payBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A2112" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span>Оплатити замовлення<small>Реквізити картки</small></span></button>
+<div class="sheet" id="sheet" hidden><div class="panel"><p class="pt">Картка для оплати</p><p class="cn" id="card">НОМЕР_КАРТКИ</p><p class="nm">Васильченко Алла Анатоліївна</p><button type="button" class="cp" id="copy">Скопіювати номер</button><p class="hint">Після оплати надішліть скрін квитанції у Viber</p><button type="button" class="x" id="close">Закрити</button></div></div>
+<script>var s=document.getElementById("sheet");document.getElementById("payBtn").onclick=function(){s.hidden=false};document.getElementById("close").onclick=function(){s.hidden=true};s.onclick=function(e){if(e.target===s)s.hidden=true};document.getElementById("copy").onclick=function(){var t=document.getElementById("card").textContent.replace(/\s/g,"");navigator.clipboard.writeText(t).then(function(){document.getElementById("copy").textContent="Скопійовано ✓"})};</script>
 </div>
 <p class="note">Сподобалась річ? <b>Надішліть скрін</b> у чат — підкажемо розмір і наявність.</p>
 </main>
