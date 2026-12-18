@@ -63,7 +63,8 @@ footer{text-align:center;font-family:Lora,serif;font-style:italic;color:var(--ve
 <span>Група в Telegram<small>Асортимент і новинки</small></span>
 </a>
   <button class="btn pay" type="button" id="payBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A2112" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span>Оплатити замовлення<small>Реквізити картки</small></span></button>
-<div class="sheet" id="sheet" hidden><div class="panel"><p class="pt">Картка для оплати</p><p class="cn" id="card">НОМЕР_КАРТКИ</p><p class="nm">Васильченко Алла Анатоліївна</p><button type="button" class="cp" id="copy">Скопіювати номер</button><p class="hint">Після оплати надішліть скрін квитанції у Viber</p><button type="button" class="x" id="close">Закрити</button></div></div>
+<div class="sheet" id="sheet" hidden><div class="panel"><p class="pt">Картка для оплати</p><p class="cn" id="card">
+  5441220002156404</p><p class="nm">Васильченко Алла Анатоліївна</p><button type="button" class="cp" id="copy">Скопіювати номер</button><p class="hint">Після оплати надішліть скрін квитанції у Viber</p><button type="button" class="x" id="close">Закрити</button></div></div>
 <script>var s=document.getElementById("sheet");document.getElementById("payBtn").onclick=function(){s.hidden=false};document.getElementById("close").onclick=function(){s.hidden=true};s.onclick=function(e){if(e.target===s)s.hidden=true};document.getElementById("copy").onclick=function(){var t=document.getElementById("card").textContent.replace(/\s/g,"");navigator.clipboard.writeText(t).then(function(){document.getElementById("copy").textContent="Скопійовано ✓"})};</script>
 </div>
 <p class="note">Сподобалась річ? <b>Надішліть скрін</b> у чат — підкажемо розмір і наявність.</p>
